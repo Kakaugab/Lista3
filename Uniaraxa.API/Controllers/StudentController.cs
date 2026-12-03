@@ -4,6 +4,8 @@ using Uniaraxa.Service.Services;
 
 namespace Uniaraxa.API.Controllers
 {
+    [ApiController]
+    [Route("")]
     public class StudentController : ControllerBase
     {
         private readonly IStudentService _studentService;
@@ -27,7 +29,7 @@ namespace Uniaraxa.API.Controllers
         [Route("api/student/{id}")]
         public IActionResult GetStudentById(int id)
         {
-            var student = _studentService.GetStudentById(id);
+            Student student = _studentService.GetStudentById(id);
             if (student == null)
             {
                 return NotFound("Student not found.");

@@ -1,41 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Uniaraxa.Domain.Entities;
+﻿using Uniaraxa.Domain.Entities;
+using Uniaraxa.Domain.Interfaces;
+using Uniaraxa.Service.Services;
 
-namespace Uniaraxa.Service.Services
+public class TeacherService : ITeacherService
 {
-    public class TeacherService : ITeacherService 
+    private readonly ITeacherRepository _repository;
+
+    public TeacherService(ITeacherRepository repository)
     {
-        private readonly ITeacherService _teacherRepository;
-
-        public TeacherService(ITeacherService teacherRepository)
-        {
-            _teacherRepository = _teacherRepository;
-        }
-        public void AddTeache(Teacher teacher)
-        {
-            _teacherRepository.AddTeacher(teacher);
-        }
-
-        public void DeleteTeacher(int id)
-        {
-            _teacherRepository.DeleteTeacher(id);
-        }
-
-        public List<Teacher> GetAllTeacher()
-        {
-            return _teacherRepository.GetAllTeacher();
-        }
-
-        public Student GetTeacherById(int id)
-        {
-            return _teachertRepository.GetTeacherById(id);
-        }
-
-        public void UpdateTeacher(Teacher teacher)
-        {
-            _teacherRepository.UpdateTeacher(teacher);
-        }
+        _repository = repository;
     }
+
+    public Task<List<Teacher>> GetTeachers() => _repository.GetAllAsync();
+
+    public Task<Teacher?> GetTeacherById(int id) => _repository.GetByIdAsync(id);
+
+    public Task<Teacher> AddTeacher(Teacher teacher) => _repository.AddAsync(teacher);
+
+    public Task<bool> UpdateTeacher(Teacher teacher) => _repository.UpdateAsync(teacher);
+
+    public Task<bool> DeleteTeacher(int id) => _repository.DeleteAsync(id);
 }
